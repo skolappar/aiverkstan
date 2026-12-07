@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI-verkstan – träna en AI själv och se hur den lär sig</title>
+  <meta name="description" content="Träna små AI-modeller i webbläsaren och se vikterna ändras: ordvikter, en pixelneuron, kameran, träning och validering, hur mycket data, finjustering och AI:s historia.">
+  <meta name="theme-color" content="#1f3a5f">
+  <!-- The revision: raise both with every change that goes live; the start screen shows them (core.js) -->
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹<span class="wide"> Stationer</span></button>
+      <span class="grow"></span>
+      <button class="icon" type="button" data-gloss aria-label="Ordlistan">📖</button>
+      <button class="icon" id="teacher" type="button" aria-pressed="false" aria-label="Lärarläge: större text för projektor">🎓</button>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>AI-verkstan</h1>
+      <p class="lead">Träna en AI själv – och se att det inte är magi. Bara vikter, data och väldigt mycket räkning.</p>
+      <p class="homescore"><span class="score" id="score" aria-live="polite">⭐ 0</span> <span class="fine">stjärnor sparas bara på den här enheten</span></p>
+      <div class="stations"></div>
+      <div class="row homelinks">
+        <button class="secondary" type="button" data-gloss>📖 Ordlista</button>
+        <button class="secondary" type="button" data-go="kallor">📚 Källor</button>
+      </div>
+      <p class="facts">För gymnasiet och åk 9 – teknik, matematik, programmering. En station tar 10–15 minuter. Allt räknas här i webbläsaren: inget skickas någonstans.</p>
+      <details class="adult">
+        <summary>För dig som är lärare</summary>
+        <p>AI-verkstan förklarar maskininlärning genom att eleven själv tränar små modeller och ser vikterna ändras: ord som väger mot glad eller sur, en pixelneuron som lär sig känna igen en 1:a, en bildklassare med kameran. Sedan skalar appen upp: samma princip med ofattbart mycket mer data, och hur man finjusterar en egen modell.</p>
+        <p><b>Lärarläge</b> (🎓 uppe till höger) gör text och knappar större för projektor och öppnar "Till läraren" i varje station: diskussionsfrågor och en lektion på tio minuter. Demonstrationerna använder fasta slumpfrön, så de blir likadana varje gång du visar dem.</p>
+        <p><b>Gymnasiet (Gy25):</b> passar programmering (algoritmer, data, testning), matematik (funktioner, förändringstakt, sannolikhet och statistik – inlärningen går stegvis nedför förlustens lutning) och teknik (tekniska system och hur de påverkar samhället).</p>
+        <p><b>Lgr22, åk 7–9:</b> MA.7-9.2.5 programmering – hur algoritmer skapas, testas och förbättras; MA.7-9.6.3 enkla matematiska modeller; MA.7-9.1.3 tal i potensform för stora tal; TK.7-9.1.2 möjligheter, risker och säkerhet vid teknikanvändning, däribland lagring av data; TK.7-9.1.4 hur tekniken möjliggjort vetenskapliga upptäckter och tvärtom.</p>
+        <p>Kameran startar bara när eleven trycker på knappen, och ingen bild lämnar enheten. Det finns alltid ett läge med ritade bilder, för datorer där kameran är spärrad.</p>
+        <p>Fakta och siffror med källa och årtal finns under Källor (kontrollerade december 2026). Gratis, utan konto och utan reklam.</p>
+      </details>
+      <p class="version" id="version"></p>
+    </section>
+
+    <section class="screen" id="ordlista" hidden>
+      <h2>Ordlista</h2>
+      <p class="lead small">Orden dyker upp här när du möter dem i stationerna. <span id="gloss-count"></span></p>
+      <dl class="glosslist" id="gloss-list"></dl>
+      <div class="row"><button class="secondary" id="gloss-all" type="button">Visa alla ord (för läraren)</button></div>
+    </section>
+
+    <section class="screen" id="kallor" hidden>
+      <h2>Källor</h2>
+      <p class="lead small">Siffrorna i appen kommer härifrån. Där det står "ungefär" är det en uppskattning eller ett räkneexempel. Kontrollerat december 2026.</p>
+      <div id="src-list" class="card srcbox"></div>
+    </section>
+
+    <!-- The final quiz: core.js fills it from all stations' questions -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutquiz <span class="count" id="q-count"></span></h2>
+      <div class="card quiz">
+        <p class="question" id="q-text"></p>
+        <div class="choices" id="q-choices"></div>
+        <p class="feedback" id="q-fb" aria-live="assertive"></p>
+        <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+      </div>
+    </section>
+    <p class="toast" id="toast" role="status" hidden></p>
+  </main>
+  <script src="core.js"></script>
+  <script src="ml.js"></script>
+  <script src="data.js"></script>
+  <script src="ui.js"></script>
+  <script src="content.js"></script>
+  <script src="st-ord.js"></script>
+  <script src="st-pixel.js"></script>
+  <script src="st-kamera.js"></script>
+  <script src="st-data.js"></script>
+  <script src="st-mangd.js"></script>
+  <script src="st-egen.js"></script>
+  <script src="st-historia.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

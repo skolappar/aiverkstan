@@ -1,0 +1,1 @@
+{"name": "AI-verkstan", "short_name": "AI-verkstan", "start_url": "./", "display": "standalone", "background_color": "#eef3f8", "theme_color": "#1f3a5f", "lang": "sv", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
