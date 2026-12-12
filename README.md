@@ -1,11 +1,31 @@
-# AI-verkstan
+# AI-verkstan – träna en AI själv och se hur den lär sig
 
-Träna en AI själv och se hur den lär sig. För lärare och elever på gymnasiet (fungerar även i åk 9).
-Ren HTML, CSS och JavaScript utan byggsteg, paket, konto eller AI-tjänst. All träning räknas i webbläsaren
-med fasta frön, så en demo blir likadan varje gång. Byggd på Skolappars startmall med stationer (`core.js`
-är mallens motor).
+Träna en AI själv i webbläsaren: rita, märk och se vikterna växa – från en neuron till språkmodeller, data, finjustering och AI:s historia.
+
+![AI-verkstan – träna en AI själv och se hur den lär sig](https://www.skolappar.org/images/60d79503239b5e3c81684f3a98948396.png)
+
+**Spela:** https://aiverkstan.skolappar.org · **På Skolappar:** [skolappar.org/app/aiverkstan](https://www.skolappar.org/app/aiverkstan) · öppen källkod (MIT)
+
+## Om appen
+
+AI-verkstan låter gymnasieelever träna små AI-modeller själva och se exakt vad som händer: varje ord och pixel får en vikt som syns som staplar och värmekartor. Eleverna tränar en ordviktsmodell, en pixelneuron med inlärningstakt och dolt lager och en kameramodell som känner igen tre saker. Sedan delar de upp data i träning, validering och test, ser överanpassning och skev data och jämför sina 20 meningar med de biljoner tokens som stora språkmodeller tränas på. De provar finjustering, LoRA och destillering och följer idéerna från 1943 till transformern och kvantdatorernas hot mot kryptering. Lärarläge för projektor och en lektionsidé per station. Allt räknas i webbläsaren: inget konto, ingen AI-tjänst, och kamerabilderna sparas aldrig.
+
+## Läroplanen
+
+AI-verkstan följer Lgr22 och tränar det här centrala innehållet:
+
+- **Matematik, åk 7–9 – Taluppfattning och tals användning:** Tal i potensform. Grundpotensform för att uttrycka små och stora tal samt användning av prefix. (MA.7-9.1.3)
+- **Matematik, åk 7–9 – Algebra:** Programmering i visuell och textbaserad programmeringsmiljö. Hur algoritmer skapas, testas och förbättras vid programmering. (MA.7-9.2.5)
+- **Matematik, åk 7–9 – Problemlösning:** Enkla matematiska modeller och hur de kan användas i olika situationer. (MA.7-9.6.3)
+- **Teknik, åk 7–9 – Teknik, människa, samhälle och miljö:** Möjligheter, risker och säkerhet vid teknikanvändning i samhället, däribland vid lagring av data. (TK.7-9.1.2)
+- **Teknik, åk 7–9 – Teknik, människa, samhälle och miljö:** Hur tekniken möjliggjort vetenskapliga upptäckter och hur vetenskapen har möjliggjort tekniska innovationer. (TK.7-9.1.4)
+
+## Om Skolappar
+
+AI-verkstan är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. AI-verkstan körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## Stationerna
+
 1. **Ordvikter** – märk meningar glad/sur, träna en ordviktsmodell (logistisk regression) och se varje ords vikt;
    lär dig var den går fel (okända ord, ironi, ordföljd).
 2. **Pixelneuronen** – rita 7×7-tecken, träna en neuron och se vikterna växa som en värmekarta; inlärningstakt,
@@ -25,26 +45,15 @@ Varje station har ett quiz med 5–6 frågor, ord till ordlistan som växer, och
 och en lektion på tio minuter). Lärarläget (🎓) ger större text för projektorn och öppnar lärartexterna.
 Det eleven tränat ligger kvar på skärmen tills hen trycker "Nästa"; inget går vidare av sig självt.
 
-## Läroplanen (Lgr22)
-- **MA.7-9.2.5** – Programmering i visuell och textbaserad programmeringsmiljö. Hur algoritmer skapas, testas och förbättras vid programmering.
-- **MA.7-9.6.3** – Enkla matematiska modeller och hur de kan användas i olika situationer.
-- **MA.7-9.1.3** – Tal i potensform. Grundpotensform för att uttrycka små och stora tal samt användning av prefix.
-- **TK.7-9.1.2** – Möjligheter, risker och säkerhet vid teknikanvändning i samhället, däribland vid lagring av data.
-- **TK.7-9.1.4** – Hur tekniken möjliggjort vetenskapliga upptäckter och hur vetenskapen har möjliggjort tekniska innovationer.
-
-Id:na finns också i `curriculum.json`.
-
-**Gymnasiet (Gy25):** appen passar i programmering (algoritmer, modeller som tränas och testas), matematik
-(funktioner som sigmoid, vikter och summor, potenser för stora tal, sannolikhet och statistik i validering) och
-teknik (hur AI-system byggs, deras risker, energi och data). Inga id:n anges för gymnasiet.
-
 ## Filerna
+
 - `ml.js` – frö-styrd slump, logistisk regression, små nät med backpropagation, närmaste grannar, destillering.
 - `data.js` – meningar och 7×7-tecken. `ui.js` – ritplatta, värmekarta, kurvor, sorterings- och ordningsspel.
 - `content.js` – ordlistan och källorna. `st-*.js` – en fil per station. `app.js` – stationsramen och quizen.
 - `core.js` – startmallens motor. `index.html`, `style.css`, `icon.svg`, `manifest.webmanifest`, `card.png`.
 
 ## Källor
+
 Alla siffror har källor på sidan "Källor" i appen (modellkort och rapporter från Meta och Qwen, GPT-3-artikeln,
 Wikipedia om Wikipedias storlek och ordantal, OpenAI om tokens, Brysbaert 2019 om läshastighet,
 Energimarknadsinspektionens typkunder, NIST FIPS 203–205, artiklarna om LoRA, QLoRA och destillering, samt
@@ -52,3 +61,13 @@ verktygens egen dokumentation läst december 2026).
 
 Kodsnutten `kotten.js` rapporterar `round_start`, `level`, `round_done` och `sound_off`. Inget annat
 lämnar enheten; stjärnor, ordlista och lärarläge sparas i `localStorage`.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
